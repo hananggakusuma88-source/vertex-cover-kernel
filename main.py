@@ -9,6 +9,8 @@ def bbmc(n, adj, best):
     def expand(r, P):
         verts = []
         cols = []
+        vappend = verts.append
+        cappend = cols.append
         color = 0
         p = P
         while p:
@@ -17,8 +19,8 @@ def bbmc(n, adj, best):
             while avail:
                 lsb = avail & -avail
                 v = lsb.bit_length() - 1
-                verts.append(v)
-                cols.append(color)
+                vappend(v)
+                cappend(color)
                 p &= ~lsb
                 avail &= ~lsb
                 avail &= ~cadj[v]
